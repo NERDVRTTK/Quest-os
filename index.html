@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#090a0f">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>QUEST OS</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+</head>
+<body>
+  <canvas id="scene"></canvas>
+  <video id="camera" autoplay muted playsinline></video>
+  <canvas id="hand-canvas"></canvas>
+  <div id="loading" class="loading">
+    <div class="quest-mark"><span></span><span></span></div>
+    <strong>QUEST OS</strong>
+  </div>
+  <main id="home" class="home">
+    <header class="statusbar">
+      <button class="avatar" id="avatar" aria-label="Abrir perfil">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 3-8 8-8s8 3 8 8"/></svg>
+      </button>
+      <div class="weather"><span id="clock">00:00</span><small>QUEST</small></div>
+      <div class="status-icons">
+        <button id="wifi-btn" class="status-icon" aria-label="Rede">⌁</button>
+        <button id="battery-btn" class="status-icon" aria-label="Bateria">▰</button>
+        <button id="settings-btn" class="status-icon" aria-label="Configurações">⚙</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <article class="time-panel glass">
+        <div class="time-main"><span id="hero-time">00:00</span><small id="hero-date">Segunda, 20 dez</small></div>
+        <button id="quick-camera" class="quick-action" aria-label="Ativar câmera">
+          <span class="camera-orb"><i></i></span>
+          <span>Pass-through</span>
+        </button>
+      </article>
+
+      <article class="discover-panel glass">
+        <div class="panel-heading"><div><small>APLICATIVOS</small><h1>Para você</h1></div><button id="library-btn">Ver tudo</button></div>
+        <div class="app-row" id="featured-apps"></div>
+      </article>
+    </section>
+  </main>
+
+  <nav class="universal-menu" id="universal-menu" aria-label="Menu universal">
+    <button class="dock-home active" data-action="home" aria-label="Início"><svg viewBox="0 0 24 24"><path d="M4 13 12 5l8 8v7h-5v-6H9v6H4z"/></svg></button>
+    <button data-action="library" aria-label="Biblioteca"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v10M7 12h10"/></svg></button>
+    <button data-action="camera" aria-label="Câmera"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3"/></svg></button>
+    <button data-action="notifications" aria-label="Notificações"><svg viewBox="0 0 24 24"><path d="M6 16h12l-2-3V9a4 4 0 0 0-8 0v4zM10 19h4"/></svg></button>
+    <button data-action="vr" aria-label="Modo VR Box"><svg viewBox="0 0 24 24"><path d="M3 7h18v11H3z"/><path d="M8 9h8l-2 5H10z"/></svg></button>
+  </nav>
+
+  <div id="overlay" class="overlay" aria-hidden="true">
+    <section id="window" class="floating-window">
+      <header class="window-bar">
+        <span id="window-drag" class="drag-zone"></span>
+        <div class="window-title"><i></i><span id="window-title">Biblioteca</span></div>
+        <button id="window-close" class="window-close" aria-label="Fechar">×</button>
+      </header>
+      <div id="window-content" class="window-content"></div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+  <noscript>O QUEST OS precisa de JavaScript para funcionar.</noscript>
+  <script type="module" src="script.js"></script>
+</body>
+</html>

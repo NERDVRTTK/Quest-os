@@ -1,0 +1,14 @@
+{
+  "name": "QUEST OS",
+  "short_name": "QUEST OS",
+  "description": "Simulador mobile inspirado no Horizon OS",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#08090d",
+  "theme_color": "#090a0f",
+  "icons": [
+    {"src":"assets/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}
